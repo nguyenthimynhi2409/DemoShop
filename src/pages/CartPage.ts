@@ -6,6 +6,7 @@ export class CartPage {
 
   async open() {
     await this.page.getByRole('link', { name: /^Shopping cart/ }).first().click();
+    await expect(this.page).toHaveURL(/cart/, { timeout: 60000 });
   }
 
   async agreeTerms() {
@@ -16,10 +17,6 @@ export class CartPage {
     await this.page.click('#checkout');
     await this.page.click('input[value="Checkout as Guest"]');
     await expect(this.page).toHaveURL(/onepagecheckout/, { timeout: 60000 });
-  }
-
-  async itemsCount() {
-    return this.page.locator('.cart-item-row').count();
   }
 
   async assertItemsCount(expectedCount: number) {
