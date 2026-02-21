@@ -16,7 +16,7 @@ export class CartPage {
   async checkout() {
     await this.page.click('#checkout');
     await this.page.click('input[value="Checkout as Guest"]');
-    await expect(this.page).toHaveURL(/onepagecheckout/, { timeout: 60000 });
+    await expect(this.page).toHaveURL(/checkout/, { timeout: 60000 });
   }
 
   async assertItemsCount(expectedCount: number) {

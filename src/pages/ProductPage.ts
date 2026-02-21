@@ -61,6 +61,9 @@ export class ProductPage {
     await this.selectProduct(product.name);
     await this.configureProperties(product.property);
     await this.addToCart();
+    await this.page.waitForResponse(
+      (r) => r.url().includes("/addproducttocart") && r.status() === 200,
+    );
   }
 
   private async fillInputProperty(property: ProductProperty) {
