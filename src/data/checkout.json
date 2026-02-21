@@ -1,9 +1,35 @@
 {
-  "product": {
-    "category": "Computers",
-    "subCategory": "Desktops",
-    "name": "Build your own cheap computer"
-  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Blue and green Sneaker",
+      "catalog": {
+        "category": "Apparel & Shoes",
+        "subCategory": null
+      },
+      "property": [
+        {
+          "required": true,
+          "name": "quantity",
+          "type": "input",
+          "value": 2
+        },
+        {
+          "required": true,
+          "name": "colors",
+          "type": "color",
+          "value": "black"
+        },
+        {
+          "required": true,
+          "name": "size",
+          "type": "select",
+          "value": 8,
+          "options": [8, 10, 12]
+        }
+      ]
+    }
+  ],
   "billing": {
     "firstName": "Demo",
     "lastName": "User",

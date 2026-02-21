@@ -24,6 +24,9 @@ export class CheckoutPage {
       "#BillingNewAddress_CountryId",
       billing.country,
     );
+    await this.page.waitForResponse(
+      (r) => r.url().includes("/country") && r.status() === 200,
+    );
     await this.page.selectOption(
       "#BillingNewAddress_StateProvinceId",
       billing.state,
